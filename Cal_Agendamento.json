@@ -1,0 +1,532 @@
+{
+  "name": "Cal-Agendamento",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1AMMGxzXcRFmTgk-WxVllFPPMJpY0N7Eytjq5tDqVGFw",
+          "mode": "list",
+          "cachedResultName": "Clientes Paula Peclat",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AMMGxzXcRFmTgk-WxVllFPPMJpY0N7Eytjq5tDqVGFw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AMMGxzXcRFmTgk-WxVllFPPMJpY0N7Eytjq5tDqVGFw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "E-Mail": "={{ $('E-mail').item.json.attendees[0].email }}",
+            "Nome": "={{ $('Agendamento').item.json.attendees[0].name }}",
+            "Data": "={{ $json.formattedDate }}h"
+          },
+          "matchingColumns": [
+            "E-Mail"
+          ],
+          "schema": [
+            {
+              "id": "Telefone",
+              "displayName": "Telefone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "E-Mail",
+              "displayName": "E-Mail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Nome",
+              "displayName": "Nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Data",
+              "displayName": "Data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -80,
+        100
+      ],
+      "id": "c03b5049-c3ff-464d-9393-43475f7c2f39",
+      "name": "Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Qzy7s2HOp5YfSNkq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ae51eab4-9aa2-427c-806d-3f315ab35594",
+              "name": "attendees[0].email",
+              "value": "={{ $json.attendees[0].email.toLowerCase() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -440,
+        100
+      ],
+      "id": "79e69a6f-c543-46f2-8cfa-82453a908362",
+      "name": "E-mail"
+    },
+    {
+      "parameters": {
+        "events": [
+          "BOOKING_CREATED"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.calTrigger",
+      "typeVersion": 2,
+      "position": [
+        -660,
+        100
+      ],
+      "id": "5462feae-2229-42a7-9cff-569ffdb4a94c",
+      "name": "Agendamento",
+      "webhookId": "aa3b85ed-a53b-4e01-a681-fcb12287f742",
+      "credentials": {
+        "calApi": {
+          "id": "2TPqU696C7VsCRes",
+          "name": "Cal account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "events": [
+          "BOOKING_CREATED"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.calTrigger",
+      "typeVersion": 2,
+      "position": [
+        -660,
+        340
+      ],
+      "id": "e443ab94-2f3f-4171-8c67-0d6cd6a301f8",
+      "name": "Agendamento1",
+      "webhookId": "aa3b85ed-a53b-4e01-a681-fcb12287f742",
+      "credentials": {
+        "calApi": {
+          "id": "2TPqU696C7VsCRes",
+          "name": "Cal account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "formatDate",
+        "date": "={{ $('Agendamento').item.json.startTime }}",
+        "format": "custom",
+        "customFormat": "dd/MM (cccc) HH:mm",
+        "options": {
+          "timezone": true
+        }
+      },
+      "type": "n8n-nodes-base.dateTime",
+      "typeVersion": 2,
+      "position": [
+        -260,
+        100
+      ],
+      "id": "bfe7b699-8f0c-487b-85bc-808d948b4939",
+      "name": "Date & Time"
+    }
+  ],
+  "pinData": {
+    "Agendamento1": [
+      {
+        "json": {
+          "triggerEvent": "BOOKING_CREATED",
+          "createdAt": "2025-06-09T14:26:43.188Z",
+          "bookerUrl": "https://cal.com",
+          "title": "🧪 Teste de Fase – Aula Experimental entre Prof Gamedev Paula Peclat e Thiago Xavier Bitencourt Bezerra ",
+          "startTime": "2025-06-13T12:30:00Z",
+          "endTime": "2025-06-13T13:20:00Z",
+          "additionalNotes": "",
+          "type": "aula-experimental",
+          "description": "📌 ****Modalidade:**** Gratuita<br><br>🎯 _Uma oportunidade única para a criança experimentar o universo da programação e jogos digitais!_<br>👨‍👩‍👧 _Ideal para famílias que querem conhecer a proposta antes de iniciar uma jornada completa!_",
+          "eventTypeId": 2569682,
+          "hideCalendarNotes": false,
+          "hideCalendarEventDetails": false,
+          "hideOrganizerEmail": false,
+          "schedulingType": null,
+          "seatsPerTimeSlot": null,
+          "seatsShowAttendees": true,
+          "seatsShowAvailabilityCount": true,
+          "customReplyToEmail": null,
+          "organizer": {
+            "id": 1553621,
+            "name": "Prof Gamedev Paula Peclat",
+            "email": "agente.ayla@gmail.com",
+            "username": "prof-paula-peclat",
+            "timeZone": "America/Sao_Paulo",
+            "language": {
+              "locale": "pt"
+            },
+            "timeFormat": "HH:mm",
+            "utcOffset": -180
+          },
+          "attendees": [
+            {
+              "email": "thiagoxbezerra@gmail.com",
+              "name": "Thiago Xavier Bitencourt Bezerra ",
+              "firstName": "",
+              "lastName": "",
+              "timeZone": "America/Sao_Paulo",
+              "language": {
+                "locale": "pt-BR"
+              },
+              "utcOffset": -180
+            }
+          ],
+          "customInputs": {},
+          "responses": {
+            "name": {
+              "label": "your_name",
+              "value": "Thiago Xavier Bitencourt Bezerra ",
+              "isHidden": false
+            },
+            "email": {
+              "label": "email_address",
+              "value": "thiagoxbezerra@gmail.com",
+              "isHidden": false
+            },
+            "location": {
+              "label": "location",
+              "value": {
+                "value": "integrations:google:meet",
+                "optionValue": ""
+              },
+              "isHidden": false
+            },
+            "title": {
+              "label": "what_is_this_meeting_about",
+              "isHidden": true
+            },
+            "notes": {
+              "label": "additional_notes",
+              "isHidden": true
+            },
+            "guests": {
+              "label": "additional_guests",
+              "value": [],
+              "isHidden": false
+            },
+            "rescheduleReason": {
+              "label": "reason_for_reschedule",
+              "isHidden": false
+            },
+            "smsReminderNumber": {
+              "label": "number_text_notifications",
+              "value": "+5548992196962",
+              "isHidden": false
+            }
+          },
+          "userFieldsResponses": {},
+          "location": "integrations:google:meet",
+          "destinationCalendar": [
+            {
+              "id": 623424,
+              "integration": "google_calendar",
+              "externalId": "agente.ayla@gmail.com",
+              "primaryEmail": "agente.ayla@gmail.com",
+              "userId": 1553621,
+              "eventTypeId": null,
+              "credentialId": 1029791,
+              "delegationCredentialId": null,
+              "domainWideDelegationCredentialId": null
+            }
+          ],
+          "iCalUID": "qJLroVvt45Tt12UyyxxpQV@Cal.com",
+          "iCalSequence": 0,
+          "requiresConfirmation": false,
+          "oneTimePassword": null,
+          "uid": "qJLroVvt45Tt12UyyxxpQV",
+          "conferenceData": {
+            "createRequest": {
+              "requestId": "8a0ce172-f69a-51b5-8481-93feb73d58e2"
+            }
+          },
+          "appsStatus": [
+            {
+              "appName": "google-calendar",
+              "type": "google_calendar",
+              "success": 1,
+              "failures": 0,
+              "errors": [],
+              "warnings": []
+            },
+            {
+              "appName": "Google Meet",
+              "type": "conferencing",
+              "success": 1,
+              "failures": 0,
+              "errors": []
+            }
+          ],
+          "eventTitle": "🧪 Teste de Fase – Aula Experimental",
+          "eventDescription": "📌 ****Modalidade:**** Gratuita<br><br>🎯 _Uma oportunidade única para a criança experimentar o universo da programação e jogos digitais!_<br>👨‍👩‍👧 _Ideal para famílias que querem conhecer a proposta antes de iniciar uma jornada completa!_",
+          "price": 0,
+          "currency": "usd",
+          "length": 50,
+          "bookingId": 8425585,
+          "metadata": {
+            "videoCallUrl": "https://meet.google.com/qid-kkae-ayn"
+          },
+          "status": "ACCEPTED",
+          "smsReminderNumber": "+5548992196962"
+        }
+      }
+    ],
+    "Agendamento": [
+      {
+        "json": {
+          "triggerEvent": "BOOKING_CREATED",
+          "createdAt": "2025-06-09T18:06:09.298Z",
+          "bookerUrl": "https://cal.com",
+          "title": "Aula  entre Prof Gamedev Paula Peclat e HELLEN MARIA RODRIGUES ALVES",
+          "startTime": "2025-08-11T16:00:00Z",
+          "endTime": "2025-08-11T16:50:00Z",
+          "additionalNotes": "",
+          "type": "aula",
+          "description": "Casos de reposição ou avulsa.",
+          "eventTypeId": 2574518,
+          "hideCalendarNotes": false,
+          "hideCalendarEventDetails": false,
+          "hideOrganizerEmail": false,
+          "schedulingType": null,
+          "seatsPerTimeSlot": null,
+          "seatsShowAttendees": true,
+          "seatsShowAvailabilityCount": true,
+          "customReplyToEmail": null,
+          "organizer": {
+            "id": 1553621,
+            "name": "Prof Gamedev Paula Peclat",
+            "email": "agente.ayla@gmail.com",
+            "username": "prof-paula-peclat",
+            "timeZone": "America/Sao_Paulo",
+            "language": {
+              "locale": "pt"
+            },
+            "timeFormat": "HH:mm",
+            "utcOffset": -180
+          },
+          "attendees": [
+            {
+              "email": "hellenrodrigues061@gmail.com",
+              "name": "HELLEN MARIA RODRIGUES ALVES",
+              "firstName": "",
+              "lastName": "",
+              "timeZone": "America/Sao_Paulo",
+              "language": {
+                "locale": "pt-BR"
+              },
+              "utcOffset": -180
+            }
+          ],
+          "customInputs": {},
+          "responses": {
+            "name": {
+              "label": "your_name",
+              "value": "HELLEN MARIA RODRIGUES ALVES",
+              "isHidden": false
+            },
+            "email": {
+              "label": "email_address",
+              "value": "hellenrodrigues061@gmail.com",
+              "isHidden": false
+            },
+            "location": {
+              "label": "location",
+              "value": {
+                "value": "integrations:google:meet",
+                "optionValue": ""
+              },
+              "isHidden": false
+            },
+            "title": {
+              "label": "what_is_this_meeting_about",
+              "isHidden": true
+            },
+            "notes": {
+              "label": "additional_notes",
+              "isHidden": false
+            },
+            "guests": {
+              "label": "additional_guests",
+              "value": [],
+              "isHidden": false
+            },
+            "rescheduleReason": {
+              "label": "reason_for_reschedule",
+              "isHidden": false
+            },
+            "smsReminderNumber": {
+              "label": "number_text_notifications",
+              "value": "+5588994614562",
+              "isHidden": false
+            }
+          },
+          "userFieldsResponses": {},
+          "location": "integrations:google:meet",
+          "destinationCalendar": [
+            {
+              "id": 623424,
+              "integration": "google_calendar",
+              "externalId": "agente.ayla@gmail.com",
+              "primaryEmail": "agente.ayla@gmail.com",
+              "userId": 1553621,
+              "eventTypeId": null,
+              "credentialId": 1029791,
+              "delegationCredentialId": null,
+              "domainWideDelegationCredentialId": null
+            }
+          ],
+          "iCalUID": "8Yo8qff3yDdwX8AZQTDkFB@Cal.com",
+          "iCalSequence": 0,
+          "requiresConfirmation": false,
+          "oneTimePassword": null,
+          "uid": "8Yo8qff3yDdwX8AZQTDkFB",
+          "conferenceData": {
+            "createRequest": {
+              "requestId": "8a0ce172-f69a-51b5-8481-93feb73d58e2"
+            }
+          },
+          "appsStatus": [
+            {
+              "appName": "google-calendar",
+              "type": "google_calendar",
+              "success": 1,
+              "failures": 0,
+              "errors": [],
+              "warnings": []
+            },
+            {
+              "appName": "Google Meet",
+              "type": "conferencing",
+              "success": 1,
+              "failures": 0,
+              "errors": []
+            }
+          ],
+          "eventTitle": "Aula ",
+          "eventDescription": "Casos de reposição ou avulsa.",
+          "price": 0,
+          "currency": "usd",
+          "length": 50,
+          "bookingId": 8432663,
+          "metadata": {
+            "videoCallUrl": "https://meet.google.com/tic-qbqm-cny"
+          },
+          "status": "ACCEPTED",
+          "smsReminderNumber": "+5588994614562"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Google Sheets": {
+      "main": [
+        []
+      ]
+    },
+    "E-mail": {
+      "main": [
+        [
+          {
+            "node": "Date & Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agendamento": {
+      "main": [
+        [
+          {
+            "node": "E-mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agendamento1": {
+      "main": [
+        []
+      ]
+    },
+    "Date & Time": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "c217ca39-2d4f-46dc-8772-4c0f11e1082d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ac9e506a21f3678b3fcab897274a1bcc2d87d7e7be9e03aba4e3baf71f230dee"
+  },
+  "id": "ka1vTcuviC0OURTT",
+  "tags": []
+}

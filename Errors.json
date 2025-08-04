@@ -1,0 +1,199 @@
+{
+  "name": "Errors",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://zapbot.paulapeclat.com.br:8000/send-message",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "=559584028327@c.us"
+            },
+            {
+              "name": "message",
+              "value": "=Erro no workflow *\"{{ $json.workflow.name }}\"*, foi erro no Node *\"{{ $json.execution.lastNodeExecuted }}\"*\n\nDetalhes:\n*\"{{ $json.execution.error.message }}\"*"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a525418d-2d8c-4cc6-adad-4a6c73985e2e",
+      "name": "Enviar Mensage",
+      "retryOnFail": false,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -220,
+        0
+      ],
+      "id": "52c9b992-5336-41bc-ab56-ce9876c45233",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "santos12ddt@gmail.com",
+        "subject": "N8N ERROR",
+        "emailType": "text",
+        "message": "=Workflow: {{ $('Error Trigger').item.json.workflow.name }}\n\nNode: {{ $('Error Trigger').item.json.execution.lastNodeExecuted }}\n\nNode-Type: {{ $('Error Trigger').item.json.execution.error.node.type }}\n\nDetalhes: {{ $('Error Trigger').item.json.execution.error.message }}\n\nerror {{ $('Error Trigger').item.json.execution.error.httpCode }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        220,
+        0
+      ],
+      "id": "6f1af1b6-a4d6-4bef-8c7c-084dd2ae03a5",
+      "name": "Gmail",
+      "webhookId": "126150e4-45b6-4884-953e-397061f97d21",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9Xpip0ihItplst4B",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Error Trigger": [
+      {
+        "json": {
+          "execution": {
+            "id": "2746",
+            "url": "http://n8n.paulapeclat.com.br:5678/workflow/Ltsqyu3zfRfXTeBa/executions/2746",
+            "error": {
+              "level": "warning",
+              "tags": {},
+              "context": {
+                "itemIndex": 0,
+                "request": {
+                  "body": {
+                    "number": "559584028327@c.us",
+                    "message": "Que legal! Espero que esteja tudo funcionando certinho. Se precisar, tô aqui para ajudar! 😊"
+                  },
+                  "headers": {
+                    "accept": "application/json,text/html,application/xhtml+xml,application/xml,text/*;q=0.9, image/*;q=0.8, */*;q=0.7"
+                  },
+                  "method": "POST",
+                  "uri": "http://zapbot.paulapeclat.com.br:8000/send-messag",
+                  "gzip": true,
+                  "rejectUnauthorized": true,
+                  "followRedirect": true,
+                  "resolveWithFullResponse": true,
+                  "followAllRedirects": true,
+                  "timeout": 300000,
+                  "encoding": null,
+                  "json": false,
+                  "useStream": true
+                }
+              },
+              "functionality": "regular",
+              "name": "NodeApiError",
+              "timestamp": 1750807916516,
+              "node": {
+                "parameters": {
+                  "curlImport": "",
+                  "method": "POST",
+                  "url": "http://zapbot.paulapeclat.com.br:8000/send-messag",
+                  "authentication": "none",
+                  "provideSslCertificates": false,
+                  "sendQuery": false,
+                  "sendHeaders": false,
+                  "sendBody": true,
+                  "contentType": "json",
+                  "specifyBody": "keypair",
+                  "bodyParameters": {
+                    "parameters": [
+                      {
+                        "name": "number",
+                        "value": "={{ $('Webhook').item.json.body.from }}"
+                      },
+                      {
+                        "name": "message",
+                        "value": "={{ $json.output }}"
+                      }
+                    ]
+                  },
+                  "options": {},
+                  "infoMessage": ""
+                },
+                "type": "n8n-nodes-base.httpRequest",
+                "typeVersion": 4.2,
+                "position": [
+                  760,
+                  680
+                ],
+                "id": "2840758a-6b65-49bd-85d5-6b314dc0be22",
+                "name": "Enviar Mensage",
+                "retryOnFail": false
+              },
+              "messages": [
+                "404 - \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\">\\n<title>Error</title>\\n</head>\\n<body>\\n<pre>Cannot POST /send-messag</pre>\\n</body>\\n</html>\\n\""
+              ],
+              "httpCode": "404",
+              "description": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /send-messag</pre>\n</body>\n</html>\n",
+              "message": "The resource you are requesting could not be found",
+              "stack": "NodeApiError: The resource you are requesting could not be found\n    at ExecuteContext.execute (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-nodes-base@file+packages+nodes-base_@aws-sdk+credential-providers@3.808.0_asn1.js@5_12b981d6b49d407a163f4d5244314033/node_modules/n8n-nodes-base/nodes/HttpRequest/V3/HttpRequestV3.node.ts:769:15)\n    at processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at WorkflowExecute.runNode (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file+packages+core_openai@4.78.1_encoding@0.1.13_zod@3.24.1_/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1185:9)\n    at /usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file+packages+core_openai@4.78.1_encoding@0.1.13_zod@3.24.1_/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1534:27\n    at /usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file+packages+core_openai@4.78.1_encoding@0.1.13_zod@3.24.1_/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:2098:11"
+            },
+            "lastNodeExecuted": "Enviar Mensage",
+            "mode": "webhook"
+          },
+          "workflow": {
+            "id": "Ltsqyu3zfRfXTeBa",
+            "name": "Main"
+          }
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Enviar Mensage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar Mensage": {
+      "main": [
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "timezone": "America/Sao_Paulo"
+  },
+  "versionId": "3baeb601-7a80-4578-8da7-80afadac1023",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ac9e506a21f3678b3fcab897274a1bcc2d87d7e7be9e03aba4e3baf71f230dee"
+  },
+  "id": "vo7Yrb11iuXwQgx8",
+  "tags": []
+}

@@ -1,0 +1,418 @@
+{
+  "name": "Lembrete",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "agente.ayla@gmail.com",
+          "mode": "list",
+          "cachedResultName": "agente.ayla@gmail.com"
+        },
+        "timeMin": "={{ $now.plus({ day: 1 })}}",
+        "timeMax": "={{ $now.plus({ day: 1, minute: 30 }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        -720,
+        120
+      ],
+      "id": "9185816b-e77b-4fa4-8923-593f369eac10",
+      "name": "Previous Day Verify",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "DgQrUFrP1kVrKfJc",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1AMMGxzXcRFmTgk-WxVllFPPMJpY0N7Eytjq5tDqVGFw",
+          "mode": "list",
+          "cachedResultName": "Clientes Paula Peclat",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AMMGxzXcRFmTgk-WxVllFPPMJpY0N7Eytjq5tDqVGFw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AMMGxzXcRFmTgk-WxVllFPPMJpY0N7Eytjq5tDqVGFw/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "E-Mail",
+              "lookupValue": "={{ $('Previous Day Verify').item.json.attendees[0].email.toLowerCase() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        40,
+        240
+      ],
+      "id": "ab54ab03-ed31-4841-a7b0-15e0fb8fad27",
+      "name": "Planilha",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Qzy7s2HOp5YfSNkq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://zapbot.paulapeclat.com.br:8000/send-lembrete-aula",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "={{ $json.Telefone }}"
+            },
+            {
+              "name": "date",
+              "value": "={{ $('Formatando').item.json.day }}"
+            },
+            {
+              "name": "hora",
+              "value": "={{ $('hora').item.json.hora }}h"
+            },
+            {
+              "name": "link",
+              "value": "={{ $('Previous Day Verify').item.json.conferenceData.entryPoints[0].uri }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        120
+      ],
+      "id": "aa131c6c-2726-4311-8a91-8d5a09fd7f9b",
+      "name": "Enviar Mensagem",
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "operation": "formatDate",
+        "date": "={{ $('Previous Day Verify').item.json.start.dateTime }}",
+        "format": "custom",
+        "customFormat": "HH:mm",
+        "outputFieldName": "hora",
+        "options": {
+          "timezone": true
+        }
+      },
+      "type": "n8n-nodes-base.dateTime",
+      "typeVersion": 2,
+      "position": [
+        -420,
+        120
+      ],
+      "id": "79a9401e-dae0-4f9e-9fa1-adf445f477a0",
+      "name": "hora"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "06101563-86d1-471d-8cde-15dd971aa459",
+              "leftValue": "={{ $('Previous Day Verify').item.json.attendees[0].email }}",
+              "rightValue": "={{ $('Previous Day Verify').item.json.creator.email }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -220,
+        120
+      ],
+      "id": "a1a9b986-351a-40d5-aca0-425645a26ade",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1AMMGxzXcRFmTgk-WxVllFPPMJpY0N7Eytjq5tDqVGFw",
+          "mode": "list",
+          "cachedResultName": "Clientes Paula Peclat",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AMMGxzXcRFmTgk-WxVllFPPMJpY0N7Eytjq5tDqVGFw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AMMGxzXcRFmTgk-WxVllFPPMJpY0N7Eytjq5tDqVGFw/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "E-Mail",
+              "lookupValue": "={{ $('Previous Day Verify').item.json.attendees[1].email.toLowerCase() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        40,
+        0
+      ],
+      "id": "5ca232fa-7ad6-4f45-b2f0-b7f8f8e2e0ac",
+      "name": "Planilha1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Qzy7s2HOp5YfSNkq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                6
+              ],
+              "triggerAtHour": 7,
+              "triggerAtMinute": 28
+            },
+            {
+              "triggerAtHour": 8,
+              "triggerAtMinute": 28
+            },
+            {
+              "triggerAtHour": 9,
+              "triggerAtMinute": 28
+            },
+            {
+              "triggerAtHour": 10,
+              "triggerAtMinute": 28
+            },
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                0,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "triggerAtHour": 12,
+              "triggerAtMinute": 58
+            },
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                0,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "triggerAtHour": 13,
+              "triggerAtMinute": 58
+            },
+            {
+              "triggerAtHour": 14,
+              "triggerAtMinute": 58
+            },
+            {
+              "triggerAtHour": 15,
+              "triggerAtMinute": 58
+            },
+            {
+              "triggerAtHour": 16,
+              "triggerAtMinute": 58
+            },
+            {
+              "triggerAtHour": 17,
+              "triggerAtMinute": 58
+            },
+            {
+              "triggerAtHour": 18,
+              "triggerAtMinute": 58
+            },
+            {
+              "triggerAtHour": 19,
+              "triggerAtMinute": 58
+            },
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 13,
+              "triggerAtMinute": 28
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -900,
+        120
+      ],
+      "id": "1790a877-1174-4d8a-936c-f971917bb160",
+      "name": "Time Verify"
+    },
+    {
+      "parameters": {
+        "operation": "formatDate",
+        "date": "={{ $json.start.dateTime }}",
+        "format": "custom",
+        "customFormat": "dd/MM (cccc)",
+        "outputFieldName": "day",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dateTime",
+      "typeVersion": 2,
+      "position": [
+        -520,
+        120
+      ],
+      "id": "12256962-bb76-4e08-9fc9-1dbd5187515e",
+      "name": "Formatando"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Previous Day Verify": {
+      "main": [
+        [
+          {
+            "node": "Formatando",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Planilha": {
+      "main": [
+        [
+          {
+            "node": "Enviar Mensagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "hora": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Planilha1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Planilha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Planilha1": {
+      "main": [
+        [
+          {
+            "node": "Enviar Mensagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Time Verify": {
+      "main": [
+        [
+          {
+            "node": "Previous Day Verify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formatando": {
+      "main": [
+        [
+          {
+            "node": "hora",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "b38c104e-1af7-4dc5-ba93-09f5a7a3b842",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ac9e506a21f3678b3fcab897274a1bcc2d87d7e7be9e03aba4e3baf71f230dee"
+  },
+  "id": "eI3tmbavi8df4IBD",
+  "tags": []
+}
